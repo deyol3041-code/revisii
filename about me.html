@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Flindira Dea</title>
+    <style>
+        /* === PENGATURAN WARNA - TEMA UNGU LEMBUT === */
+        :root {
+            --ungu-soft: #F5F3FF;       /* Latar belakang - Ungu Sangat Lembut */
+            --ungu-muda: #EDE9FE;       /* Warna latar bingkai */
+            --ungu-utama: #8B5CF6;      /* Warna utama (garis, tombol, nama) */
+            --ungu-tua: #6B21A8;        /* Warna judul & tulisan tebal */
+            --teks-utama: #333333;      /* Warna tulisan isi */
+            --putih: #FFFFFF;            /* Warna latar kotak isi */
+        }
+
+        /* === PENGATURAN UMUM === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        /* === TAMPILAN TUBUH HALAMAN === */
+        body {
+            background-color: var(--ungu-soft);
+            min-height: 100vh;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        /* === KOTAK TEMPAT ISI === */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--putih);
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.15);
+            border-left: 5px solid var(--ungu-utama);
+
+            /* ANIMASI MUNCUL */
+            animation: munculDariBawah 1s ease-out;
+        }
+
+        /* === GAYA JUDUL === */
+        h1 {
+            color: var(--ungu-tua);
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--ungu-muda);
+            padding-bottom: 10px;
+        }
+
+        /* === GAYA TULISAN ISI === */
+        .isi {
+            color: var(--teks-utama);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .isi p {
+            margin-bottom: 15px;
+        }
+
+        .isi b {
+            color: var(--ungu-utama);
+            font-weight: 600;
+        }
+
+        /* === GAYA TOMBOL KEMBALI === */
+        .tombol-kembali {
+            display: inline-block;
+            background-color: var(--ungu-utama);
+            color: var(--putih);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .tombol-kembali:hover {
+            background-color: var(--ungu-tua);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(107, 33, 168, 0.3);
+        }
+
+        /* === ANIMASI === */
+        @keyframes munculDariBawah {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>About Me</h1>
+
+        <div class="isi">
+            <p>
+                Hello! My name is <b>Flindira</b>. I am a student at SMK Negeri Tengaran, majoring in Software Engineering. I have a great interest in programming, web development, and design.
+            </p>
+            <p>
+I started learning to code at school. At first, I was very excited because I thought coding was fun and easy. I imagined being able to create my own website and make things work with just a few lines of code.</p>
+
+<p>
+When I first made a website, I started by designing it in Figma. After that, I tried to write the code in Visual Studio Code. That’s where I started to face a lot of problems, but I fixed them little by little.
+
+The hardest part was when I had to work on a collaborative project. I realized that coding isn’t just about writing code for yourself. I really had to understand all the material, make sure my code matched the design, and connect it with my teammates’ work. If just one part was wrong, the whole system wouldn’t work properly.
+</p>
+
+<p>
+From that experience, I learned that coding requires consistency. I can’t let myself fall behind, and I have to be brave enough to ask when I don’t understand something. Even though it was difficult, I became more motivated to catch up and improve my skills. Now, I see coding as a challenge that helps me grow.
+            
+When I started making a website, I first designed it in Figma, then tried writing the code in Visual Studio Code. That’s where I started facing a lot of problems, but I fixed them little by little.   
+            </p>
+                        
+                       <p> The hardest part was when we had to work on a group project. In the group project, I realized that coding isn’t just about writing code for yourself. I really had to understand all the material, make sure my code matched the design, and connect it with my teammates’ work. If just one part was wrong, the whole system wouldn’t work properly.  </p>
+            
+</div>
+
+        <!-- TOMBOL KEMBALI OTOMATIS KE HALAMAN SEBELUMNYA -->
+        <a href="javascript:history.back()" class="tombol-kembali">
+            ← Back to Previous Page
+        </a>
+
+    </div>
+    
+</body>
+</html>

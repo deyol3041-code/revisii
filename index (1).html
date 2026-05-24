@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diverge AI - AI Data Analysis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Diletakkan di Atas -->
+    <style>
+        /* Reset Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        /* Variabel Warna */
+        :root {
+            --biru-terang: #00B4D8;
+            --biru-utama: #0077B6;
+            --biru-gelap: #023E8A;
+            --biru-sangat-gelap: #03045E;
+            --abu-terang: #F8FAFC;
+            --abu-teks: #64748B;
+            --putih: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--putih);
+            color: var(--biru-sangat-gelap);
+            line-height: 1.6;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigasi */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--biru-utama);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--biru-sangat-gelap);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--biru-terang);
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-biru {
+            background-color: var(--biru-terang);
+            color: var(--putih);
+        }
+
+        .btn-biru:hover {
+            background-color: var(--biru-utama);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--biru-utama), var(--biru-gelap));
+            color: var(--putih);
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-kiri h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero-kiri p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 450px;
+        }
+
+        .hero-kanan {
+            display: flex;
+            justify-content: center;
+        }
+
+        .robot-img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+        }
+
+        /* Section Purpose */
+        .purpose {
+            padding: 4rem 0;
+            background-color: var(--abu-terang);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .purpose-card {
+            background-color: var(--putih);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .purpose-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 180, 216, 0.1);
+            color: var(--biru-terang);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .purpose-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--biru-sangat-gelap);
+        }
+
+        .purpose-card p {
+            color: var(--abu-teks);
+            font-size: 0.9rem;
+        }
+
+        /* Section Bring Power */
+        .bring-power {
+            padding: 4rem 0;
+        }
+
+        .bring-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .bring-gambar {
+            position: relative;
+        }
+
+        .img-utama {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .img-mini {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            border: 3px solid var(--putih);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .img1 {
+            top: 10%;
+            left: -5%;
+        }
+
+        .img2 {
+            bottom: 10%;
+            left: -5%;
+        }
+
+        .img3 {
+            top: 50%;
+            right: -5%;
+        }
+
+        .bring-teks h2 {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .bring-teks p {
+            color: var(--abu-teks);
+            margin-bottom: 2rem;
+            max-width: 450px;
+        }
+
+        /* Section Data Board */
+        .data-board {
+            background: linear-gradient(135deg, var(--biru-utama), var(--biru-gelap));
+            color: var(--putih);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .data-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .robot-bawah {
+            display: flex;
+            justify-content: center;
+        }
+
+        .robot-bawah img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bring-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav class="navbar container">
+        <div class="logo">DIVERGE AI</div>
+        <ul class="nav-links">
+            <li><a href="home">Home</a></li>
+            <li><a href="about">About</a></li>
+            <li><a href="services">Services</a></li>
+            <li><a href="blog">Blog</a></li>
+            <li><a href="contact">Contact</a></li>
+        </ul>
+        <a href="#" class="btn btn-biru">Sign Up</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-kiri">
+                <h1>Get Closer Look How Business Develop in AI Data Analysis</h1>
+                <p>We provide smart solutions to help businesses grow through advanced data analysis and artificial intelligence technology</p>
+                <a href="#" class="btn btn-biru">Learn More</a>
+            </div>
+            <div class="hero-kanan">
+                <img src="rbt 1.jpg" alt="AI Robot" class="robot-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Purpose -->
+    <section class="purpose">
+        <div class="container">
+            <h2 class="section-title">Our Purpose Is To Deliver Excellence in Service and Execution</h2>
+            
+            <div class="purpose-grid">
+                <div class="purpose-card">
+                    <div class="purpose-icon"><i class="fas fa-database"></i></div>
+                    <h3>Predictive Analytics</h3>
+                    <p>Analyze historical data to predict future trends and business outcomes</p>
+                </div>
+                <div class="purpose-card">
+                    <div class="purpose-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Prescriptive Analysis</h3>
+                    <p>Provide recommendations and optimal solutions based on data insights</p>
+                </div>
+                <div class="purpose-card">
+                    <div class="purpose-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Machine Learning</h3>
+                    <p>Build intelligent systems that learn and improve automatically over time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Bring Power -->
+    <section class="bring-power">
+        <div class="container bring-grid">
+            <div class="bring-gambar">
+                <img src="rbt 2.jpg" 
+                     alt="Team Analysis Data" class="img-utama">
+                <img src="rbt 4.jpg" 
+                     alt="Data Visualization" class="img-mini img1">
+                <img src="rbt 2.jpg" 
+                     alt="AI Technology" class="img-mini img2">
+                <img src="rbt 4.jpg" 
+                     alt="Analysis Process" class="img-mini img3">
+            </div>
+            <div class="bring-teks">
+                <h2>We Bring the Power of Data Science & AI to Business</h2>
+                <p>Transform raw data into valuable insights and competitive advantages. Our solutions help you make smarter decisions and drive business growth effectively.</p>
+                <a href="#" class="btn btn-biru">Discover More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Data Board -->
+    <section class="data-board">
+        <div class="container data-grid">
+            <div class="data-teks">
+                <h2>Turn Data into Data Board For Smart Technology</h2>
+                <div class="data-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-check"></i></div>
+                        <div>
+                            <h3>398+</h3>
+                            <p>Projects Done</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div>
+                            <h3>120+</h3>
+                            <p>Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="robot-bawah">
+                <img src="rbt 2.jpg" alt="AI Assistant">
+            </div>
+        </div>
+    </section>
+</body>
+</html>
